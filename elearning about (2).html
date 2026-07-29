@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>About - eLearning</title>
+    <style>
+      :root {
+        --orange: #f97316;
+        --dark: #111827;
+        --light: #f8fafc;
+        --text: #1f2937;
+        --muted: #64748b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: var(--light);
+        color: var(--text);
+        line-height: 1.6;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .header {
+        background: var(--dark);
+        color: #fff;
+      }
+      .navbar {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 16px 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .brand {
+        font-size: 1.4rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .nav-links a {
+        padding: 8px 10px;
+        border-radius: 6px;
+        transition: background-color 0.2s ease;
+      }
+      .nav-links a:hover,
+      .nav-links a.active {
+        background: var(--orange);
+        color: #fff;
+      }
+
+      .hero {
+        background: linear-gradient(135deg, #e2e8f0, #f8fafc);
+        padding: 60px 20px;
+      }
+      .hero-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .hero-card,
+      .stat-card,
+      .team-card,
+      .footer-card {
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+      }
+      .hero-card {
+        padding: 28px;
+      }
+      .hero-card h1 {
+        margin: 0 0 12px;
+        font-size: 2.2rem;
+        line-height: 1.2;
+      }
+      .hero-card p {
+        margin: 0 0 18px;
+        color: var(--muted);
+      }
+      .button-row {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-block;
+        padding: 12px 18px;
+        border-radius: 8px;
+        background: var(--dark);
+        color: #fff;
+        font-weight: 600;
+      }
+      .btn.orange {
+        background: var(--orange);
+      }
+
+      .placeholder-art {
+        min-height: 280px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, var(--orange), #fb923c);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 5rem;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      }
+
+      .section {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px 0;
+      }
+      .section-title {
+        text-align: center;
+        color: var(--orange);
+        font-weight: 700;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .section h2 {
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 24px;
+      }
+      .stats-grid,
+      .team-grid {
+        display: grid;
+        gap: 20px;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      .stat-card {
+        padding: 24px;
+        text-align: center;
+      }
+      .stat-card h3 {
+        font-size: 2rem;
+        margin: 0 0 6px;
+        color: var(--orange);
+      }
+      .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .team-card {
+        padding: 24px;
+        text-align: center;
+      }
+      .avatar {
+        width: 72px;
+        height: 72px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--orange), #fb923c);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font-size: 1.8rem;
+        margin: 0 auto 14px;
+      }
+      .socials {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .socials span {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #f1f5f9;
+        display: grid;
+        place-items: center;
+      }
+
+      .footer {
+        background: var(--dark);
+        color: #fff;
+        padding: 32px 20px;
+        margin-top: 40px;
+      }
+      .footer-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+      .footer-card {
+        background: rgba(255, 255, 255, 0.06);
+        padding: 20px;
+      }
+      .footer-card ul {
+        padding-left: 18px;
+        margin: 0;
+      }
+      .footer-card a {
+        color: #d1d5db;
+      }
+      .footer-card input {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 6px;
+        border: 1px solid #cbd5e1;
+        margin-bottom: 10px;
+      }
+      .footer-card button {
+        padding: 10px 14px;
+        border: none;
+        border-radius: 6px;
+        background: var(--orange);
+        color: #fff;
+        cursor: pointer;
+      }
+      .bottom-bar {
+        background: #030712;
+        color: #cbd5e1;
+        text-align: center;
+        padding: 14px 20px;
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .stats-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .team-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .navbar {
+          justify-content: center;
+        }
+        .nav-links {
+          justify-content: center;
+        }
+        .hero {
+          padding: 40px 16px;
+        }
+        .hero-card h1 {
+          font-size: 1.8rem;
+        }
+        .stats-grid,
+        .team-grid,
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .section {
+          padding: 32px 16px 0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="navbar">
+        <a class="brand" href="index.html">📖 eLEARNING</a>
+        <div class="nav-links">
+          <a href="index.html">Home</a>
+          <a class="active" href="elearning about (2).html">About</a>
+          <a href="Courses.html">Courses</a>
+          <a href="pages.html">Pages</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="hero-card">
+          <p class="section-title">About Us</p>
+          <h1>Learning that grows with you</h1>
+          <p>
+            We provide flexible and practical online education for students and
+            professionals who want quality learning, expert guidance, and a
+            smooth experience from anywhere.
+          </p>
+          <div class="button-row">
+            <a class="btn orange" href="contact.html">Contact Us</a>
+            <a class="btn" href="Courses.html">Explore Courses</a>
+          </div>
+        </div>
+        <div class="placeholder-art">📚</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3>487+</h3>
+          <p>Students Enrolled</p>
+        </div>
+        <div class="stat-card">
+          <h3>298+</h3>
+          <p>Online Courses</p>
+        </div>
+        <div class="stat-card">
+          <h3>346+</h3>
+          <p>Expert Instructors</p>
+        </div>
+        <div class="stat-card">
+          <h3>569+</h3>
+          <p>Years of Experience</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="section-title">Our Team</p>
+      <h2>Meet Our Team</h2>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="avatar">👩</div>
+          <h3>Sarah Lee</h3>
+          <p>Lead Instructor</p>
+          <div class="socials">
+            <span>f</span>
+            <span>in</span>
+            <span>t</span>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">👨</div>
+          <h3>Daniel Cruz</h3>
+          <p>Course Designer</p>
+          <div class="socials">
+            <span>f</span>
+            <span>in</span>
+            <span>t</span>
+          </div>
+        </div>
+        <div class="team-card">
+          <div class="avatar">👩</div>
+          <h3>Mina Yusuf</h3>
+          <p>Learning Mentor</p>
+          <div class="socials">
+            <span>f</span>
+            <span>in</span>
+            <span>t</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-card">
+          <h3>Quick Links</h3>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="elearning about (2).html">About</a></li>
+            <li><a href="Courses.html">Courses</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-card">
+          <h3>Contact Us</h3>
+          <p>123 Main Street, Any town, USA</p>
+          <p>Phone: (234) 9089-1234-3456</p>
+          <p>Email: info@elearning.com</p>
+        </div>
+        <div class="footer-card">
+          <h3>Newsletter</h3>
+          <p>Stay updated with our latest courses.</p>
+          <input type="email" placeholder="Enter your email" />
+          <button>Sign Up</button>
+        </div>
+      </div>
+    </footer>
+    <div class="bottom-bar">© 2024 eLEARNING. All rights reserved.</div>
+  </body>
+</html>
