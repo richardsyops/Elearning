@@ -1,7 +1,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const root = process.cwd();
-const pages = ["index.html", "Courses.html", "contact.html", "pages.html", "elearning about (2).html"];
+const pages = ["index.html", "Courses.html", "contact.html", "pages.html", "elearning about (2).html", "portal.html", "learn.html", "account.html", "admin.html", "engagement.html", "firebase-setup.html"];
 const errors = [];
 for (const page of pages) {
   const file = path.join(root, page);
@@ -10,7 +10,7 @@ for (const page of pages) {
   if (!/<html[^>]*lang=/i.test(html)) errors.push(page + ": missing document language");
   if (!/<meta[^>]+name=["']viewport["']/i.test(html)) errors.push(page + ": missing viewport");
   if (!/<title>[^<]+<\/title>/i.test(html)) errors.push(page + ": missing title");
-  if (!/href=["']styles\.css["']/.test(html)) errors.push(page + ": missing stylesheet");
+  if (!/href=["'][^"']+\.css["']/.test(html)) errors.push(page + ": missing stylesheet");
   const links = [...html.matchAll(/(?:href|src)=["']([^"'#]+)["']/g)].map(match => match[1]);
   for (const link of links) {
     if (/^(https?:|mailto:|tel:|data:|javascript:)/i.test(link)) continue;
