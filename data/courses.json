@@ -1,0 +1,53 @@
+[
+  {
+    "id": "web-foundations",
+    "title": "Web Design & Development",
+    "category": "Development",
+    "level": "Beginner",
+    "durationMinutes": 240,
+    "instructor": "John Doe",
+    "priceLabel": "Free demo",
+    "description": "Build a strong foundation in the web: how pages are structured, styled, and made interactive.",
+    "thumbnail": "Book-Hand.webp",
+    "lessons": [
+      { "id": "web-01", "title": "How the web works", "type": "reading", "durationMinutes": 25 },
+      { "id": "web-02", "title": "HTML page structure", "type": "reading", "durationMinutes": 45 },
+      { "id": "web-03", "title": "Styling with CSS", "type": "video", "durationMinutes": 60 },
+      { "id": "web-04", "title": "Your first responsive page", "type": "project", "durationMinutes": 110 }
+    ]
+  },
+  {
+    "id": "digital-marketing",
+    "title": "Digital Marketing Basics",
+    "category": "Business",
+    "level": "Beginner",
+    "durationMinutes": 180,
+    "instructor": "Jane Smith",
+    "priceLabel": "Free demo",
+    "description": "Understand audiences, content strategy, search visibility, and measuring campaign results.",
+    "thumbnail": "girlpressinglaptop.jpg",
+    "lessons": [
+      { "id": "marketing-01", "title": "Digital marketing overview", "type": "reading", "durationMinutes": 30 },
+      { "id": "marketing-02", "title": "Know your audience", "type": "video", "durationMinutes": 40 },
+      { "id": "marketing-03", "title": "Content and search basics", "type": "reading", "durationMinutes": 50 },
+      { "id": "marketing-04", "title": "Measure a campaign", "type": "project", "durationMinutes": 60 }
+    ]
+  },
+  {
+    "id": "ui-ux-essentials",
+    "title": "UI/UX Essentials",
+    "category": "Design",
+    "level": "Beginner",
+    "durationMinutes": 210,
+    "instructor": "Chris Ray",
+    "priceLabel": "Free demo",
+    "description": "Learn user-centred design principles, wireframing, visual hierarchy, and usability testing.",
+    "thumbnail": "girlreadingbitingpencil.jpg",
+    "lessons": [
+      { "id": "design-01", "title": "What UI and UX mean", "type": "reading", "durationMinutes": 30 },
+      { "id": "design-02", "title": "Understand user needs", "type": "reading", "durationMinutes": 45 },
+      { "id": "design-03", "title": "Wireframes and layout", "type": "video", "durationMinutes": 55 },
+      { "id": "design-04", "title": "Test a simple interface", "type": "project", "durationMinutes": 80 }
+    ]
+  }
+]
