@@ -62,12 +62,9 @@
     } catch (error) { window.alert(error.message); }
   });
   [search,category,level,sort].forEach(control => control.addEventListener("input",renderCatalogue));
-  fetch("data/courses.json").then(response => {
-    if (!response.ok) throw new Error("Course catalogue could not be loaded.");
-    return response.json();
-  }).then(data => {
+  window.ElearningCourseRepository.createRepository({storage:window.localStorage}).load().then(data => {
     if (!Array.isArray(data)) throw new Error("Course catalogue has an invalid format.");
-    courses = data;
+    courses = data.filter(course => (course.status || "published") === "published");
     store = window.ElearningDemoStore.createStore({storage:window.localStorage,courses});
     populateFilters(); renderCatalogue(); renderDashboard();
     $("#year").textContent = new Date().getFullYear();
