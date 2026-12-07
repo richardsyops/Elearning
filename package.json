@@ -1,8 +1,8 @@
 {
   "name": "elearning-website",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Responsive static eLearning website",
+  "description": "Demo-first eLearning LMS built with HTML, CSS and vanilla JavaScript",
   "scripts": {
     "test": "node --test tests/*.test.cjs",
     "check": "node scripts/check-site.cjs",
