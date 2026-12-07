@@ -22,8 +22,9 @@
     return {getSession,signIn,signOut};
   }
   const api={KEY,createAuth};
-  window.ElearningDemoAuth=api;
+  if(typeof window!=="undefined")window.ElearningDemoAuth=api;
   if(typeof module==="object"&&module.exports)module.exports=api;
+  if(typeof document==="undefined")return;
   const panel=document.getElementById("session-panel");
   if(!panel)return;
   const auth=createAuth(window.localStorage);
