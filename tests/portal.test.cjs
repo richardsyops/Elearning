@@ -12,7 +12,7 @@ test("portal exposes catalogue, filters, learner dashboard and demo notice", () 
 });
 test("portal loads the structured course data and demo store", () => {
   assert.match(html, /js\/demo-store\.js/);
-  assert.match(js, /fetch\("data\/courses\.json"\)/);
+  assert.match(js, /ElearningCourseRepository\.createRepository/);
   assert.match(js, /createStore/);
 });
 test("portal provides search, filters, sorting and accessible feedback regions", () => {

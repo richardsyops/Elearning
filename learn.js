@@ -20,7 +20,7 @@
   };
   function esc(value){return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
   function renderError(message){root.innerHTML='<div class="empty-state"><h2>Learning workspace unavailable</h2><p>'+esc(message)+'</p><a href="portal.html">Return to student portal</a></div>';}
-  fetch("data/courses.json").then(r=>{if(!r.ok)throw new Error("Could not load courses.");return r.json();}).then(courses=>{
+  window.ElearningCourseRepository.createRepository({storage:window.localStorage}).load().then(courses=>{
     const course=courses.find(item=>item.id===courseId);
     if(!course)throw new Error("Choose a valid course from the student portal.");
     const store=window.ElearningDemoStore.createStore({storage:window.localStorage,courses});
