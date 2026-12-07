@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
 import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, updateProfile } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
-import { getFirestore, collection, doc, getDoc, getDocs, query, where, setDoc, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+import { getFirestore, collection, doc, getDoc, getDocs, query, where, setDoc, addDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-storage.js";
 
 const REQUIRED_CONFIG=["apiKey","authDomain","projectId","appId"];
@@ -62,6 +62,34 @@ export function createFirebaseServices(config){
     if(!existing.exists())throw new Error("Enrol in this course before saving progress.");
     await setDoc(enrollmentRef,{completedLessonIds:[...new Set(completedLessonIds)],lastLessonId:lastLessonId||null,updatedAt:serverTimestamp()},{merge:true});
   }
+  async function listAllCourses(){
+    const result=await getDocs(collection(db,"courses"));
+    return result.docs.map(item=>({id:item.id,...item.data()}));
+  }
+  async function saveCourse(course){
+    if(!course||!course.id||!course.title||!Array.isArray(course.lessons)||!course.lessons.length)throw new Error("Course ID, title, and at least one lesson are required.");
+    const courseRef=doc(db,"courses",course.id);
+    await setDoc(courseRef,{id:course.id,title:course.title,category:course.category,level:course.level,instructor:course.instructor,description:course.description,durationMinutes:course.durationMinutes,status:course.status||"draft",updatedAt:serverTimestamp()},{merge:true});
+    const existing=await getDocs(collection(db,"courses",course.id,"lessons"));
+    const nextIds=new Set(course.lessons.map(lesson=>lesson.id));
+    for(const oldLesson of existing.docs)if(!nextIds.has(oldLesson.id))await deleteDoc(oldLesson.ref);
+    for(const lesson of course.lessons)await setDoc(doc(db,"courses",course.id,"lessons",lesson.id),{...lesson,updatedAt:serverTimestamp()},{merge:true});
+  }
+  async function deleteCourse(courseId){
+    const lessons=await getDocs(collection(db,"courses",courseId,"lessons"));
+    for(const lesson of lessons.docs)await deleteDoc(lesson.ref);
+    await deleteDoc(doc(db,"courses",courseId));
+  }
+  async function listPendingStudents(){
+    const result=await getDocs(query(collection(db,"users"),where("status","==","pending")));
+    return result.docs.map(item=>({id:item.id,...item.data()}));
+  }
+  async function reviewStudent(uid,status,role){
+    if(!["active","rejected"].includes(status))throw new Error("Choose active or rejected status.");
+    const update={status,updatedAt:serverTimestamp()};
+    if(role&&["student","admin"].includes(role))update.role=role;
+    await updateDoc(doc(db,"users",uid),update);
+  }
   async function submitFeedback({courseId,message,rating}){
     const user=auth.currentUser;if(!user)throw new Error("Sign in to submit feedback.");
     if(typeof message!=="string"||!message.trim()||message.length>2000)throw new Error("Feedback must contain 1–2000 characters.");
@@ -77,5 +105,5 @@ export function createFirebaseServices(config){
     await uploadBytes(target,file,{contentType:file.type});
     return getDownloadURL(target);
   }
-  return {app,auth,db,storage,registerStudent,login,logout:()=>signOut(auth),onAuthStateChanged:callback=>onAuthStateChanged(auth,callback),currentProfile,listPublishedCourses,enroll,saveProgress,submitFeedback,uploadCourseAsset};
+  return {app,auth,db,storage,registerStudent,login,logout:()=>signOut(auth),onAuthStateChanged:callback=>onAuthStateChanged(auth,callback),currentProfile,listPublishedCourses,listAllCourses,saveCourse,deleteCourse,listPendingStudents,reviewStudent,enroll,saveProgress,submitFeedback,uploadCourseAsset};
 }
