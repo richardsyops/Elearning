@@ -1,0 +1,11 @@
+{
+  "name": "elearning-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Responsive static eLearning website",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "check": "node scripts/check-site.cjs",
+    "verify": "npm run check && npm test"
+  }
+}

@@ -64,16 +64,16 @@
         <div class="form-card">
           <h3 style="text-align: center; margin-top: 0">Drop A Message</h3>
           <div class="form-field">
-            <label>Your Full Name</label>
-            <input type="text" placeholder="Enter your name" />
+            <label for="contact-name">Your Full Name</label>
+            <input id="contact-name" type="text" placeholder="Enter your name" autocomplete="name" required />
           </div>
           <div class="form-field">
-            <label>Email Address</label>
-            <input type="email" placeholder="Enter your email address" />
+            <label for="contact-email">Email Address</label>
+            <input id="contact-email" type="email" placeholder="Enter your email address" autocomplete="email" required />
           </div>
           <div class="form-field">
-            <label>Write us a Message</label>
-            <textarea placeholder="Type your core inquiries here..."></textarea>
+            <label for="contact-message">Write us a Message</label>
+            <textarea id="contact-message" placeholder="Type your core inquiries here..." required minlength="10"></textarea>
           </div>
           <button class="btn btn-primary" type="submit">Send Message</button>
         </div>
@@ -107,5 +107,6 @@
       </div>
     </footer>
     <div class="bottom-bar">© 2024 eLEARNING. All rights reserved.</div>
+    <script src="app.js" defer></script>
   </body>
 </html>
