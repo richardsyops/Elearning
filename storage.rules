@@ -5,20 +5,23 @@ service firebase.storage {
     function userData() {
       return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data;
     }
+    function activeUser() {
+      return signedIn() && userData().status == 'active';
+    }
     function admin() {
-      return signedIn() && userData().role == 'admin' && userData().status == 'active';
+      return activeUser() && userData().role == 'admin';
     }
 
     match /course-assets/{courseId}/{fileName} {
-      allow read: if signedIn();
+      allow read: if activeUser();
       allow write: if admin()
         && request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/(jpeg|png|webp)|application/pdf');
     }
 
     match /student-submissions/{uid}/{fileName} {
-      allow read: if signedIn() && request.auth.uid == uid || admin();
-      allow write: if signedIn() && request.auth.uid == uid
+      allow read: if activeUser() && request.auth.uid == uid || admin();
+      allow write: if activeUser() && request.auth.uid == uid
         && request.resource.size < 10 * 1024 * 1024
         && request.resource.contentType.matches('image/(jpeg|png|webp)|application/pdf');
     }
