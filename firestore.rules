@@ -1,0 +1,81 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function own(uid) { return signedIn() && request.auth.uid == uid; }
+    function userData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+    function admin() {
+      return signedIn() && userData().role == 'admin' && userData().status == 'active';
+    }
+    function publishedCourse(courseId) {
+      return exists(/databases/$(database)/documents/courses/$(courseId))
+        && get(/databases/$(database)/documents/courses/$(courseId)).data.status == 'published';
+    }
+
+    match /users/{uid} {
+      allow create: if own(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.role == 'student'
+        && request.resource.data.status == 'pending'
+        && request.resource.data.keys().hasOnly(['uid','email','displayName','role','status','createdAt']);
+      allow read: if own(uid) || admin();
+      allow update: if own(uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','photoURL','updatedAt'])
+        && request.resource.data.role == resource.data.role
+        && request.resource.data.status == resource.data.status;
+      allow delete: if admin();
+
+      match /enrollments/{courseId} {
+        allow read: if own(uid) || admin();
+        allow create: if own(uid) && publishedCourse(courseId)
+          && request.resource.data.courseId == courseId
+          && request.resource.data.completedLessonIds is list
+          && request.resource.data.completedLessonIds.size() == 0
+          && request.resource.data.keys().hasOnly(['courseId','completedLessonIds','lastLessonId','enrolledAt','updatedAt']);
+        allow update: if own(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['completedLessonIds','lastLessonId','updatedAt'])
+          && request.resource.data.completedLessonIds is list;
+        allow delete: if own(uid) || admin();
+      }
+    }
+
+    match /courses/{courseId} {
+      allow read: if (signedIn() && resource.data.status == 'published') || admin();
+      allow create, update, delete: if admin();
+      match /lessons/{lessonId} {
+        allow read: if (admin() || (signedIn() && publishedCourse(courseId)));
+        allow write: if admin();
+      }
+    }
+
+    match /feedback/{feedbackId} {
+      allow create: if signedIn()
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.message is string
+        && request.resource.data.message.size() > 0
+        && request.resource.data.message.size() <= 2000
+        && request.resource.data.rating is int
+        && request.resource.data.rating >= 1
+        && request.resource.data.rating <= 5
+        && request.resource.data.keys().hasOnly(['uid','courseId','message','rating','createdAt']);
+      allow read: if admin();
+      allow update, delete: if false;
+    }
+
+    match /announcements/{announcementId} {
+      allow read: if signedIn();
+      allow create, update, delete: if admin();
+    }
+
+    match /certificates/{certificateId} {
+      allow read: if (signedIn() && resource.data.uid == request.auth.uid) || admin();
+      allow write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
