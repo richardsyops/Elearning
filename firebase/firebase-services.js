@@ -22,7 +22,9 @@ export function createFirebaseServices(config){
     await setDoc(doc(db,"users",credential.user.uid),{
       uid:credential.user.uid,email:credential.user.email,displayName,role:"student",status:"pending",createdAt:serverTimestamp()
     });
-    return credential.user;
+    const pendingProfile={uid:credential.user.uid,email:credential.user.email,displayName,status:"pending"};
+    await signOut(auth);
+    return pendingProfile;
   }
   async function login(email,password){
     const credential=await signInWithEmailAndPassword(auth,email,password);
