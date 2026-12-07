@@ -17,7 +17,7 @@ The existing public pages and visual identity remain in place while the LMS is i
 
 ## Phases
 
-### Phase 1 — LMS foundation and demo data (current)
+### Phase 1 — LMS foundation and demo data (implemented)
 
 - Define structured course and lesson data.
 - Add a versioned browser-storage demo store.
@@ -27,7 +27,7 @@ The existing public pages and visual identity remain in place while the LMS is i
 
 **Acceptance:** the store passes tests for enrolment, persistence, progress, bookmarks, validation, and recovery. No Firebase dependency.
 
-### Phase 2 — Public experience and student portal UI
+### Phase 2 — Public experience and student portal (implemented) UI
 
 - Refresh the public homepage and course catalogue.
 - Add course search, category and level filters, and course detail views.
@@ -37,7 +37,7 @@ The existing public pages and visual identity remain in place while the LMS is i
 
 **Acceptance:** all primary navigation and catalogue interactions work on desktop and mobile; existing pages remain reachable.
 
-### Phase 3 — Learning experience
+### Phase 3 — Learning experience (implemented)
 
 - Add lesson workspace with reading, video-placeholder, and project lesson types.
 - Add lesson navigation and completion controls.
@@ -47,7 +47,7 @@ The existing public pages and visual identity remain in place while the LMS is i
 
 **Acceptance:** a learner can enrol, open a course, complete lessons, refresh, and see progress retained in the same browser.
 
-### Phase 4 — Demo identity and role-aware journeys
+### Phase 4 — Demo identity and role-aware journeys (implemented)
 
 - Add clearly labelled demo sign-in and registration flows.
 - Provide seeded student and administrator demo personas.
@@ -56,7 +56,7 @@ The existing public pages and visual identity remain in place while the LMS is i
 
 **Acceptance:** demo personas see the correct role-specific screens; no credentials are represented as production-secure authentication.
 
-### Phase 5 — Administration and content management
+### Phase 5 — Administration and content management (implemented)
 
 - Build admin dashboard and course CRUD workflows.
 - Manage course categories, instructors, lessons, and publication status.
@@ -65,7 +65,7 @@ The existing public pages and visual identity remain in place while the LMS is i
 
 **Acceptance:** administrators can create and edit demo courses and lessons, and students see published course data.
 
-### Phase 6 — Assessments, certificates, and engagement
+### Phase 6 — Assessments, certificates, and engagement (implemented)
 
 - Add quizzes and assignment submission demonstrations.
 - Add score summaries and course completion rules.
@@ -74,7 +74,7 @@ The existing public pages and visual identity remain in place while the LMS is i
 
 **Acceptance:** assessment results and completion states persist in demo storage and cannot be mistaken for official credentials.
 
-### Phase 7 — Firebase integration and production hardening
+### Phase 7 — Firebase integration and production hardening (integration scaffold prepared; live connection pending)
 
 - Integrate Firebase Authentication, Firestore, and Storage.
 - Define user roles and enforce authorization in Firestore Security Rules.

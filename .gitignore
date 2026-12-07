@@ -1,0 +1,11 @@
+# Local Firebase configuration
+firebase-config.js
+.firebaserc
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+
+# Local development
+node_modules/
+.DS_Store
