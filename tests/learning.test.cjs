@@ -7,7 +7,7 @@ const js = fs.readFileSync("learn.js","utf8");
 test("learning workspace loads the demo store and course data",()=>{
   assert.match(html,/js\/demo-store\.js/);
   assert.match(html,/learn\.js/);
-  assert.match(js,/fetch\("data\/courses\.json"\)/);
+  assert.match(js,/ElearningCourseRepository\.createRepository/);
 });
 test("lesson workspace supports enrolment, lesson navigation, and completion",()=>{
   for(const token of ["enroll(courseId)","completeLesson(courseId,currentId)","previous","next","data-lesson","getProgress(courseId)"]) assert.ok(js.includes(token),token);
