@@ -52,7 +52,7 @@ service cloud.firestore {
       allow read: if (activeUser() && resource.data.status == 'published') || admin();
       allow create, update, delete: if admin();
       match /lessons/{lessonId} {
-        allow read: if (admin() || (signedIn() && publishedCourse(courseId)));
+        allow read: if (admin() || (activeUser() && publishedCourse(courseId)));
         allow write: if admin();
       }
     }
