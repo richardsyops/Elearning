@@ -6,8 +6,11 @@ service cloud.firestore {
     function userData() {
       return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
     }
+    function activeUser() {
+      return signedIn() && userData().status == 'active';
+    }
     function admin() {
-      return signedIn() && userData().role == 'admin' && userData().status == 'active';
+      return activeUser() && userData().role == 'admin';
     }
     function publishedCourse(courseId) {
       return exists(/databases/$(database)/documents/courses/$(courseId))
@@ -33,12 +36,12 @@ service cloud.firestore {
 
       match /enrollments/{courseId} {
         allow read: if own(uid) || admin();
-        allow create: if own(uid) && publishedCourse(courseId)
+        allow create: if own(uid) && activeUser() && publishedCourse(courseId)
           && request.resource.data.courseId == courseId
           && request.resource.data.completedLessonIds is list
           && request.resource.data.completedLessonIds.size() == 0
           && request.resource.data.keys().hasOnly(['courseId','completedLessonIds','lastLessonId','enrolledAt','updatedAt']);
-        allow update: if own(uid)
+        allow update: if own(uid) && activeUser()
           && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['completedLessonIds','lastLessonId','updatedAt'])
           && request.resource.data.completedLessonIds is list;
         allow delete: if own(uid) || admin();
@@ -46,7 +49,7 @@ service cloud.firestore {
     }
 
     match /courses/{courseId} {
-      allow read: if (signedIn() && resource.data.status == 'published') || admin();
+      allow read: if (activeUser() && resource.data.status == 'published') || admin();
       allow create, update, delete: if admin();
       match /lessons/{lessonId} {
         allow read: if (admin() || (signedIn() && publishedCourse(courseId)));
@@ -55,7 +58,7 @@ service cloud.firestore {
     }
 
     match /feedback/{feedbackId} {
-      allow create: if signedIn()
+      allow create: if activeUser()
         && request.resource.data.uid == request.auth.uid
         && request.resource.data.message is string
         && request.resource.data.message.size() > 0
@@ -69,12 +72,12 @@ service cloud.firestore {
     }
 
     match /announcements/{announcementId} {
-      allow read: if signedIn();
+      allow read: if activeUser();
       allow create, update, delete: if admin();
     }
 
     match /certificates/{certificateId} {
-      allow read: if (signedIn() && resource.data.uid == request.auth.uid) || admin();
+      allow read: if (activeUser() && resource.data.uid == request.auth.uid) || admin();
       allow write: if false;
     }
 
