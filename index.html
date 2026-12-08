@@ -106,16 +106,7 @@
     <section class="section">
       <p class="section-title">Popular Courses</p>
       <h2>Choose Your Path</h2>
-      <div class="courses-grid">
-        <div class="course-card">
-          <div class="price">$149.00</div>
-          <h3>Web Design & Development</h3>
-          <p>Learn the fundamentals of modern web design and development.</p>
-          <div class="meta">
-            <span>John Doe</span>
-            <span>1.49 Hrs</span>
-            <span>30 Students</span>
-          </div>
+      <div id="featured-courses" class="courses-grid" aria-live="polite"><p class="featured-empty">Loading featured courses…</p></div>
         </div>
         <div class="course-card">
           <div class="price">$129.00</div>
@@ -200,6 +191,7 @@
       </div>
     </footer>
     <div class="bottom-bar">© 2024 eLEARNING. All rights reserved.</div>
+    <script src="home-courses.js" defer></script>
     <script src="app.js" defer></script>
   </body>
 </html>
