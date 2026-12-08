@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore courses, enrol in learning paths and track your progress on the eLearning demo platform.">
+  <title>Student Portal | eLearning</title>
+  <link rel="stylesheet" href="portal.css">
+  <link rel="stylesheet" href="visual-system.css">
+</head>
+<body>
+  <header class="portal-header">
+    <a class="portal-brand" href="index.html">eLEARNING <span>STUDENT PORTAL</span></a>
+    <nav aria-label="Portal navigation">
+      <a href="index.html">Website</a>
+      <a href="#catalogue">Explore courses</a>
+      <a href="#dashboard">My learning</a>
+      <a href="engagement.html">Assessments</a>
+      <a class="account-link" href="account.html">Demo account</a>
+    <fieldset class="theme-switcher" aria-label="Choose a colour theme">
+  <legend>Theme</legend>
+  <label><input type="radio" name="site-theme" id="theme-ocean" checked><span>Ocean</span></label>
+  <label><input type="radio" name="site-theme" id="theme-midnight"><span>Midnight</span></label>
+  <label><input type="radio" name="site-theme" id="theme-violet"><span>Violet</span></label>
+  <label><input type="radio" name="site-theme" id="theme-forest"><span>Forest</span></label>
+</fieldset>
+      <fieldset class="theme-switcher" aria-label="Choose a colour theme"><legend>Theme</legend><label><input type="radio" name="site-theme" id="theme-ocean" checked><span>Ocean</span></label><label><input type="radio" name="site-theme" id="theme-midnight"><span>Midnight</span></label><label><input type="radio" name="site-theme" id="theme-violet"><span>Violet</span></label><label><input type="radio" name="site-theme" id="theme-forest"><span>Forest</span></label></fieldset></nav>
+  </header>
+  <main class="portal-shell">
+    <section class="welcome-panel">
+      <div>
+        <p class="eyebrow">YOUR LEARNING SPACE</p>
+        <h1>Make progress, one lesson at a time.</h1>
+        <p>Explore practical courses, save the ones you like, and continue where you left off. This is a browser-based demonstration; progress stays on this device.</p>
+        <a class="primary-button" href="#catalogue">Explore courses</a>
+      </div>
+      <div class="welcome-stat"><strong id="enrolled-count">0</strong><span>Courses enrolled</span></div>
+    </section>
+    <section id="dashboard" class="portal-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h2>Continue learning</h2></div>
+        <span id="dashboard-summary" class="muted">No courses yet</span>
+      </div>
+      <div id="dashboard-courses" class="course-grid" aria-live="polite"></div>
+      <div id="dashboard-empty" class="empty-state"><h3>Your learning journey starts here</h3><p>Enrol in a course to see it here and track your progress.</p><a href="#catalogue">Browse the catalogue</a></div>
+    </section>
+    <section id="catalogue" class="portal-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">FIND YOUR NEXT SKILL</p><h2>Course catalogue</h2></div>
+        <span id="course-count" class="muted">Loading courses…</span>
+      </div>
+      <div class="filters">
+        <label class="search-field">Search courses<input id="course-search" type="search" placeholder="Try web design or marketing" autocomplete="off"></label>
+        <label>Category<select id="category-filter"><option value="all">All categories</option></select></label>
+        <label>Level<select id="level-filter"><option value="all">All levels</option></select></label>
+        <label>Sort<select id="sort-filter"><option value="title">Course title</option><option value="duration">Shortest first</option></select></label>
+      </div>
+      <div id="catalogue-courses" class="course-grid" aria-live="polite"></div>
+      <p id="catalogue-empty" class="empty-state" hidden>No courses match those filters. Try a different search.</p>
+    </section>
+    <p class="demo-notice"><strong>Demo mode:</strong> Enrolments, bookmarks and lesson progress are stored locally in this browser. They are not accounts or cloud records.</p>
+  </main>
+  <footer class="portal-footer"><span>© <span id="year"></span> eLearning</span><span>Learn at your own pace.</span></footer>
+  <script src="data/courses.json" type="application/json" id="course-data"></script>
+  <script src="js/demo-store.js"></script>
+  <script src="js/course-repository.js"></script>
+  <script src="portal.js"></script>
+</body>
+</html>

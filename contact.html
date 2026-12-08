@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Contact - eLearning</title>
     <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="visual-system.css" />
   </head>
   <body>
     <header class="site-header">
       <nav class="site-nav">
-        <a class="brand" href="index.html">📖 eLEARNING</a>
+        <a class="brand" href="index.html"><svg class="brand-icon" aria-hidden="true"><use href="icons.svg#book-open"></use></svg> eLEARNING</a>
         <div class="nav-links">
           <a href="index.html">Home</a>
           <a href="elearning about (2).html">About</a>
@@ -17,6 +18,14 @@
           <a href="pages.html">Pages</a>
           <a class="active" href="contact.html">Contact</a>
         </div>
+      <fieldset class="theme-switcher" aria-label="Choose a colour theme">
+  <legend>Theme</legend>
+  <label><input type="radio" name="site-theme" id="theme-ocean" checked><span>Ocean</span></label>
+  <label><input type="radio" name="site-theme" id="theme-midnight"><span>Midnight</span></label>
+  <label><input type="radio" name="site-theme" id="theme-violet"><span>Violet</span></label>
+  <label><input type="radio" name="site-theme" id="theme-forest"><span>Forest</span></label>
+</fieldset>
+      <fieldset class="theme-switcher" aria-label="Choose a colour theme"><legend>Theme</legend><label><input type="radio" name="site-theme" id="theme-ocean" checked><span>Ocean</span></label><label><input type="radio" name="site-theme" id="theme-midnight"><span>Midnight</span></label><label><input type="radio" name="site-theme" id="theme-violet"><span>Violet</span></label><label><input type="radio" name="site-theme" id="theme-forest"><span>Forest</span></label></fieldset>
       </nav>
     </header>
 
