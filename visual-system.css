@@ -211,3 +211,38 @@ body:has(#theme-forest:checked) .hero{background:radial-gradient(circle at 85% 1
 body:has(#theme-forest:checked) .hero-card{background:var(--forest)}
 body:has(#theme-forest:checked) .portal-header .theme-switcher{background:#edf4e9}
 body:has(#theme-forest:checked) .portal-header .theme-switcher input:checked+span{background:#1d5a43;color:#fff}
+
+
+/* Ocean theme — explicit selected-state tokens and component colours */
+body:has(#theme-ocean:checked){
+  color-scheme:light;
+  --ink:#142b45;--muted:#60758e;--paper:#f3f7fd;--surface:#fff;--line:#dce7f4;
+  --forest:#123d72;--forest-2:#1e63ad;--moss:#e7f0fb;--lime:#cfe4ff;--amber:#d9eaff;
+  --footer-bg:#102f55;--footer-deep:#0a2342;
+  --shadow:0 18px 48px rgba(22,55,91,.09);--shadow-hover:0 24px 60px rgba(22,55,91,.16)
+}
+body:has(#theme-ocean:checked) .header{background:rgba(18,61,114,.97)}
+body:has(#theme-ocean:checked) .portal-header{background:rgba(255,255,255,.96);border-color:#dce7f4}
+body:has(#theme-ocean:checked) .portal-brand{color:#123d72}
+body:has(#theme-ocean:checked) .portal-header nav a{color:#49627e}
+body:has(#theme-ocean:checked) .portal-header nav a:hover{background:#e7f0fb;color:#123d72}
+body:has(#theme-ocean:checked) .hero{background:radial-gradient(circle at 86% 12%,rgba(104,164,229,.22),transparent 29%),linear-gradient(135deg,#e8f2ff,#f7faff 72%)}
+body:has(#theme-ocean:checked) .hero-card{background:linear-gradient(145deg,#123d72,#1e63ad)}
+body:has(#theme-ocean:checked) .hero-card h1,body:has(#theme-ocean:checked) .welcome-panel h1{color:#fff}
+body:has(#theme-ocean:checked) .hero-card .section-title,body:has(#theme-ocean:checked) .welcome-panel .eyebrow{color:#cfe4ff}
+body:has(#theme-ocean:checked) .hero-card p:not(.section-title){color:#e0edff}
+body:has(#theme-ocean:checked) .placeholder-art{background:linear-gradient(145deg,#e3efff,#bcd8f8)}
+body:has(#theme-ocean:checked) .section-title{color:#1e63ad}
+body:has(#theme-ocean:checked) .feature-card .icon{background:#e7f0fb;color:#1e63ad}
+body:has(#theme-ocean:checked) .course-card .price,body:has(#theme-ocean:checked) .tag{background:#e8f1fc;color:#174e87}
+body:has(#theme-ocean:checked) .footer{background:#102f55}
+body:has(#theme-ocean:checked) .bottom-bar{background:#0a2342}
+body:has(#theme-ocean:checked) .welcome-panel{background:radial-gradient(circle at 85% 5%,rgba(207,228,255,.22),transparent 26%),linear-gradient(120deg,#123d72,#1e63ad)}
+body:has(#theme-ocean:checked) .progress-track span{background:linear-gradient(90deg,#347fc7,#8bbcf0)}
+body:has(#theme-ocean:checked) .account-symbol{background:#e7f0fb;color:#174e87}
+body:has(#theme-ocean:checked) .current-session{background:#eaf3ff;border-color:#d2e3f8}
+body:has(#theme-ocean:checked) .engage-button{background:#1e63ad}
+body:has(#theme-ocean:checked) .certificate{background:#f8fbff;border-color:#a9c9eb}
+body:has(#theme-ocean:checked) .setup-status{background:#edf5ff;color:#285b91}
+body:has(#theme-ocean:checked) .theme-switcher input:checked+span{background:#fff;color:#174e87}
+body:has(#theme-ocean:checked) .portal-header .theme-switcher input:checked+span{background:#1e63ad;color:#fff}
