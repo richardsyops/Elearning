@@ -18,6 +18,10 @@ test("Firestore rules scope enrolments to owners and deny client certificate wri
  assert.match(firestore,/allow write: if false/);
  assert.match(firestore,/function admin\(\)/);
 });
+test("Storage rules expose course assets only to admins or active students in published courses",()=>{
+ assert.match(storage,/function publishedCourse\(courseId\)/);
+ assert.match(storage,/allow read: if admin\(\) \|\| \(activeUser\(\) && publishedCourse\(courseId\)\)/);
+});
 test("Storage rules limit uploads to approved file types and size",()=>{
  assert.match(storage,/10 \* 1024 \* 1024/);
  assert.match(storage,/image\/\(jpeg\|png\|webp\)\|application\/pdf/);
